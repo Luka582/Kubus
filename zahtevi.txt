@@ -1,0 +1,4 @@
+- logo promeniti, iseci donji deo
+- treba staviti u header kartice za pocetnu, o nama, uslugama, projektima i kontakt
+- dodati opciju za srpski engleski nemacki i ruski
+- 
