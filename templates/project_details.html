@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ this_project.data["title"] }} - KUBUS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F172A",
+              accent: "#F59E0B",
+              accentDark: "#D97706",
+              light: "#F8FAFC",
+              muted: "#64748B",
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Playfair Display', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      .hero-gradient {
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+      }
+      
+      .text-gradient {
+        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .nav-link {
+        position: relative;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #F59E0B;
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+      }
+      
+      /* Mobile menu styles */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+      
+      /* Gallery styles */
+      .gallery-item {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .gallery-item:hover {
+        transform: scale(1.02);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+      
+      .gallery-item img {
+        transition: transform 0.7s ease;
+      }
+      
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+      
+      /* Info card styles */
+      .info-card {
+        transition: all 0.3s ease;
+      }
+      
+      .info-card:hover {
+        background-color: #FEF3C7;
+      }
+      
+      /* Lightbox styles */
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .lightbox.active {
+        display: flex;
+      }
+      
+      .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+      }
+      
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      
+      .lightbox-close:hover {
+        color: #F59E0B;
+      }
+      
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: white;
+        font-size: 2.5rem;
+        cursor: pointer;
+        padding: 20px;
+        transition: color 0.3s ease;
+      }
+      
+      .lightbox-nav:hover {
+        color: #F59E0B;
+      }
+      
+      .lightbox-prev {
+        left: 20px;
+      }
+      
+      .lightbox-next {
+        right: 20px;
+      }
+    </style>
+  </head>
+  <body class="bg-light font-sans antialiased">
+    <!-- Header -->
+	{% include 'header.html' %}
+
+    <!-- Hero Section with Main Image -->
+    <section class="relative pt-20">
+      <div class="h-[50vh] md:h-[60vh] relative overflow-hidden">
+        <img 
+          src="{{ url_for('static', filename=this_project.images[0]) }}" 
+          alt="{{ this_project.data['title'] }}" 
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-12">
+          <div class="container mx-auto">
+            <a href="{{ url_for('projects') }}" class="inline-flex items-center text-white/80 hover:text-accent transition-colors mb-4">
+              <i class="ri-arrow-left-line mr-2"></i>
+              Nazad na projekte
+            </a>
+            <span class="text-accent text-sm font-semibold tracking-widest uppercase block mb-2">{{ this_project.data["project type"] }}</span>
+            <h1 class="text-3xl md:text-5xl font-bold text-white">{{ this_project.data["title"] }}</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Content -->
+    <main class="py-16">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <!-- Main Content -->
+          <div class="lg:col-span-2">
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+              <h2 class="text-2xl font-bold text-primary mb-6">O projektu</h2>
+              <p class="text-muted text-lg leading-relaxed">
+                {{ this_project.data["description"] }}
+              </p>
+            </div>
+            
+            {% if this_project.data["our role"] != "-" %}
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+              <h2 class="text-2xl font-bold text-primary mb-6">Naša uloga</h2>
+              <p class="text-muted text-lg leading-relaxed">
+                {{ this_project.data["our role"] }}
+              </p>
+            </div>
+            {% endif %}
+            
+            <!-- Image Gallery -->
+            {% if this_project.images|length > 1 %}
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+              <h2 class="text-2xl font-bold text-primary mb-6">Galerija</h2>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {% for image in this_project.images %}
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer h-[150px] md:h-[200px]" onclick="openLightbox({{ loop.index0 }})">
+                  <img 
+                    src="{{ url_for('static', filename=image) }}" 
+                    alt="{{ this_project.data['title'] }} - Slika {{ loop.index }}"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+          </div>
+          
+          <!-- Sidebar -->
+          <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-lg p-8 sticky top-28">
+              <h3 class="text-xl font-bold text-primary mb-6">Detalji projekta</h3>
+              
+              <div class="space-y-4">
+                {% if this_project.data["location"] != "-" %}
+                <div class="info-card flex items-start gap-4 p-4 bg-light rounded-xl">
+                  <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="ri-map-pin-line text-accent"></i>
+                  </div>
+                  <div>
+                    <span class="text-muted text-sm">Lokacija</span>
+                    <p class="text-primary font-medium">{{ this_project.data["location"] }}</p>
+                  </div>
+                </div>
+                {% endif %}
+                
+                {% if this_project.data["industry"] != "-" %}
+                <div class="info-card flex items-start gap-4 p-4 bg-light rounded-xl">
+                  <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="ri-building-line text-accent"></i>
+                  </div>
+                  <div>
+                    <span class="text-muted text-sm">Industrija</span>
+                    <p class="text-primary font-medium">{{ this_project.data["industry"] }}</p>
+                  </div>
+                </div>
+                {% endif %}
+                
+                {% if this_project.data["surface area"] != "-" %}
+                <div class="info-card flex items-start gap-4 p-4 bg-light rounded-xl">
+                  <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="ri-ruler-line text-accent"></i>
+                  </div>
+                  <div>
+                    <span class="text-muted text-sm">Površina</span>
+                    <p class="text-primary font-medium">{{ this_project.data["surface area"] }}</p>
+                  </div>
+                </div>
+                {% endif %}
+                
+                {% if this_project.data["investor"] != "-" %}
+                <div class="info-card flex items-start gap-4 p-4 bg-light rounded-xl">
+                  <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="ri-user-star-line text-accent"></i>
+                  </div>
+                  <div>
+                    <span class="text-muted text-sm">Investitor</span>
+                    <p class="text-primary font-medium">{{ this_project.data["investor"] }}</p>
+                  </div>
+                </div>
+                {% endif %}
+                
+                {% if this_project.data["architect"] != "-" %}
+                <div class="info-card flex items-start gap-4 p-4 bg-light rounded-xl">
+                  <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="ri-pencil-ruler-line text-accent"></i>
+                  </div>
+                  <div>
+                    <span class="text-muted text-sm">Arhitekta</span>
+                    <p class="text-primary font-medium">{{ this_project.data["architect"] }}</p>
+                  </div>
+                </div>
+                {% endif %}
+                
+                {% if this_project.data["contractor"] != "-" %}
+                <div class="info-card flex items-start gap-4 p-4 bg-light rounded-xl">
+                  <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="ri-hammer-line text-accent"></i>
+                  </div>
+                  <div>
+                    <span class="text-muted text-sm">Izvođač</span>
+                    <p class="text-primary font-medium">{{ this_project.data["contractor"] }}</p>
+                  </div>
+                </div>
+                {% endif %}
+                
+                {% if this_project.data["end date"] != "-" %}
+                <div class="info-card flex items-start gap-4 p-4 bg-light rounded-xl">
+                  <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="ri-calendar-check-line text-accent"></i>
+                  </div>
+                  <div>
+                    <span class="text-muted text-sm">Završetak</span>
+                    <p class="text-primary font-medium">{{ this_project.data["end date"] }}</p>
+                  </div>
+                </div>
+                {% endif %}
+              </div>
+              
+              <div class="mt-8 pt-8 border-t border-gray-100">
+                <p class="text-muted text-sm mb-4">Zainteresovani za sličan projekat?</p>
+                <a href="{{ url_for('contact') }}" class="btn-primary w-full text-white px-6 py-3 rounded-xl font-semibold text-center block">
+                  Kontaktirajte nas
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+      <span class="lightbox-close" onclick="closeLightbox()">
+        <i class="ri-close-line"></i>
+      </span>
+      <span class="lightbox-nav lightbox-prev" onclick="changeLightboxImage(-1)">
+        <i class="ri-arrow-left-s-line"></i>
+      </span>
+      <img id="lightbox-image" src="" alt="Gallery Image" />
+      <span class="lightbox-nav lightbox-next" onclick="changeLightboxImage(1)">
+        <i class="ri-arrow-right-s-line"></i>
+      </span>
+    </div>
+
+    <!-- Footer -->
+    {% include 'footer.html' %}
+
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const closeMenu = document.getElementById('closeMenu');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+      });
+      
+      closeMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+      
+      // Close mobile menu when clicking on links
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+      
+      // Lightbox functionality
+      const images = [
+        {% for image in this_project.images %}
+        "{{ url_for('static', filename=image) }}"{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ];
+      let currentImageIndex = 0;
+      
+      function openLightbox(index) {
+        currentImageIndex = index;
+        document.getElementById('lightbox-image').src = images[index];
+        document.getElementById('lightbox').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      
+      function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      
+      function changeLightboxImage(direction) {
+        currentImageIndex += direction;
+        if (currentImageIndex < 0) currentImageIndex = images.length - 1;
+        if (currentImageIndex >= images.length) currentImageIndex = 0;
+        document.getElementById('lightbox-image').src = images[currentImageIndex];
+      }
+      
+      // Close lightbox on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+        if (e.key === 'ArrowRight') changeLightboxImage(1);
+      });
+      
+      // Close lightbox when clicking outside image
+      document.getElementById('lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox') closeLightbox();
+      });
+    </script>
+  </body>
+</html>

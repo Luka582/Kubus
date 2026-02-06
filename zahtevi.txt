@@ -1,4 +1,7 @@
 - logo promeniti, iseci donji deo
-- treba staviti u header kartice za pocetnu, o nama, uslugama, projektima i kontakt
+- treba staviti u header kartice za pocetnu, o nama, uslugama, projektima i kontakt, i za svaku karticu treba da postoji posebna stranica
 - dodati opciju za srpski engleski nemacki i ruski
-- 
+- header treba da bude malo deblji
+- proporcionalno povecati velicinu slova, velicina slova u headeru i u paragrafima je premala
+- ne prikazuju se svi detalji kada se udje u odredjeni projekat
+- generalni podaci treba da budu konzistentni svuda u projektu, prepoznati tekstualne placeholdere i zameniti ih gde je moguce

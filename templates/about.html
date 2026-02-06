@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O nama - KUBUS Stručni nadzor i upravljanje projektima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F172A",
+              accent: "#F59E0B",
+              accentDark: "#D97706",
+              light: "#F8FAFC",
+              muted: "#64748B",
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Playfair Display', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      .hero-gradient {
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+      }
+      
+      .text-gradient {
+        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+      
+      .nav-link {
+        position: relative;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #F59E0B;
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+      }
+      
+      .section-title {
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #F59E0B;
+      }
+      
+      /* Mobile menu styles */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+      
+      /* Timeline styles */
+      .timeline-item {
+        position: relative;
+        padding-left: 2.5rem;
+      }
+      
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 1rem;
+        height: 1rem;
+        background: #F59E0B;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+      }
+      
+      .timeline-item::after {
+        content: '';
+        position: absolute;
+        left: 0.45rem;
+        top: 1.5rem;
+        width: 2px;
+        height: calc(100% + 1rem);
+        background: linear-gradient(180deg, #F59E0B, transparent);
+      }
+      
+      .timeline-item:last-child::after {
+        display: none;
+      }
+      
+      /* Value card styles */
+      .value-card {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .value-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #F59E0B, #D97706);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+      }
+      
+      .value-card:hover::before {
+        transform: scaleX(1);
+      }
+    </style>
+  </head>
+  <body class="bg-light font-sans antialiased">
+    <!-- Header -->
+	{% include 'header.html' %}
+
+    <!-- Page Header -->
+    <section class="hero-gradient pt-32 pb-20">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center">
+          <span class="text-accent text-sm font-semibold tracking-widest uppercase mb-4 block">O nama</span>
+          <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Naša priča</h1>
+          <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+            Već 17 godina pružamo profesionalne usluge u oblasti građevinarstva i arhitekture, sa fokusom na kvalitet i pouzdanost.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Introduction -->
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <span class="section-title mb-4 block">Ko smo mi</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">
+              Pouzdani partner u realizaciji kompleksnih projekata
+            </h2>
+            <div class="space-y-4 text-muted leading-relaxed">
+              <p>
+                <strong class="text-primary">Kubus d.o.o. Novi Sad</strong> je kompanija specijalizovana za poslove iz oblasti građevinarstva i arhitekture, sa fokusom na pružanje stručnih i pouzdanih usluga tokom svih faza realizacije investicionih projekata.
+              </p>
+              <p>
+                Firma je <strong class="text-primary">osnovana 2007. godine u Novom Sadu</strong>, kao rezultat višegodišnjeg profesionalnog iskustva osnivača u oblasti projektovanja, izvođenja, stručnog nadzora, koordinacije i menadžmenta građevinskih investicija.
+              </p>
+              <p>
+                Zahvaljujući dugogodišnjem iskustvu, odgovornom radu i posvećenosti kvalitetu, <strong class="text-primary">Kubus d.o.o.</strong> se pozicionirao kao stabilan i pouzdan partner u realizaciji kompleksnih građevinskih i arhitektonskih projekata.
+              </p>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+              <img src="{{ url_for('static', filename='media/about_hero.jpg') }}" alt="KUBUS Tim" class="w-full h-full object-cover" />
+            </div>
+            <div class="absolute -bottom-8 -left-8 bg-accent text-white p-8 rounded-2xl shadow-xl">
+              <div class="text-5xl font-bold mb-2">17+</div>
+              <div class="text-sm">Godina iskustva</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evolution Timeline -->
+    <section class="py-20 bg-light">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+          <span class="section-title mb-4 block">Naš razvoj</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-primary">Put od izvođača do lidera u upravljanju projektima</h2>
+        </div>
+        
+        <div class="max-w-4xl mx-auto space-y-12">
+          <!-- Phase 1 -->
+          <div class="timeline-item">
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+              <div class="flex items-center gap-3 mb-4">
+                <i class="ri-building-line text-3xl text-accent"></i>
+                <h3 class="text-2xl font-bold text-primary">2007 - Početak</h3>
+              </div>
+              <p class="text-muted leading-relaxed">
+                U svom početnom periodu poslovanja, Kubus d.o.o. je bio prvenstveno orijentisan na <strong class="text-primary">izvođenje građevinskih radova u visokogradnji</strong>, sa jasnom specijalizacijom za nestandardne i tehnički zahtevne projekte. Poseban fokus stavljen je na primenu savremenih tehnologija i <strong class="text-primary">sistemskih oplata</strong>, naročito renomiranog proizvođača <em>PERI</em>, čime je kompanija već u ranoj fazi prepoznata kao pouzdan partner za složene građevinske zahvate.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Phase 2 -->
+          <div class="timeline-item">
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+              <div class="flex items-center gap-3 mb-4">
+                <i class="ri-line-chart-line text-3xl text-accent"></i>
+                <h3 class="text-2xl font-bold text-primary">Razvoj i širenje</h3>
+              </div>
+              <p class="text-muted leading-relaxed">
+                Prateći potrebe tržišta i oslanjajući se na stečeno iskustvo u izvođenju grubih građevinskih radova, kompanija je tokom narednih godina postupno širila obim svojih usluga i usmeravala se ka <strong class="text-primary">inženjeringu i upravljanju projektima (Project Management)</strong>. U tom periodu, Kubus d.o.o. se svrstao među malobrojne firme na domaćem tržištu koje su mogle da ponude sveobuhvatnu uslugu upravljanja investicijama, naročito investitorima koji nisu direktno uključeni u građevinsku delatnost.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Phase 3 -->
+          <div class="timeline-item">
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+              <div class="flex items-center gap-3 mb-4">
+                <i class="ri-award-line text-3xl text-accent"></i>
+                <h3 class="text-2xl font-bold text-primary">Danas</h3>
+              </div>
+              <p class="text-muted leading-relaxed">
+                Danas se poslovanje kompanije zasniva na pružanju usluga <strong class="text-primary">stručnog nadzora, konsaltinga, inženjeringa i upravljanja projektima</strong>, sa ciljem da se svaki projekat vodi od početne ideje investitora, preko realizacije, do pribavljanja upotrebne dozvole. Poseban akcenat stavlja se na profesionalan pristup, preciznu koordinaciju svih učesnika u projektu, kao i kontrolu tehničkih, vremenskih i finansijskih aspekata gradnje.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+          <span class="section-title mb-4 block">Naše vrednosti</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-primary">Ono u šta verujemo</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="value-card bg-white p-8 rounded-2xl shadow-lg">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-shield-check-line text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3">Pouzdanost</h3>
+            <p class="text-muted leading-relaxed">
+              Stabilni i pouzdani partner koji ispunjava sve svoje obaveze i posvećen je uspešnoj realizaciji svakog projekta.
+            </p>
+          </div>
+          
+          <div class="value-card bg-white p-8 rounded-2xl shadow-lg">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-star-line text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3">Kvalitet</h3>
+            <p class="text-muted leading-relaxed">
+              Odgovorni rad i posvećenost kvalitetu u svakoj fazi projekta, od planiranja do finalizacije.
+            </p>
+          </div>
+          
+          <div class="value-card bg-white p-8 rounded-2xl shadow-lg">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-lightbulb-line text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3">Stručnost</h3>
+            <p class="text-muted leading-relaxed">
+              Višegodišnje profesionalno iskustvo i primena savremenih tehnologija i metoda u građevinarstvu.
+            </p>
+          </div>
+          
+          <div class="value-card bg-white p-8 rounded-2xl shadow-lg">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-team-line text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3">Partnerstvo</h3>
+            <p class="text-muted leading-relaxed">
+              Precizna koordinacija svih učesnika u projektu i izgradnja dugoročnih odnosa sa klijentima.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 hero-gradient relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-accent rounded-full filter blur-3xl"></div>
+      </div>
+      <div class="container mx-auto px-6 lg:px-12 relative z-10">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Brojevi koji govore o nama</h2>
+          <p class="text-white/80 text-lg">Rezultati našeg rada i posvećenosti</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">17+</div>
+            <div class="text-white/80 text-lg">Godina iskustva</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">150+</div>
+            <div class="text-white/80 text-lg">Završenih projekata</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">98%</div>
+            <div class="text-white/80 text-lg">Zadovoljnih klijenata</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">100+</div>
+            <div class="text-white/80 text-lg">Partnerskih firmi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="py-20 bg-light">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+          <span class="section-title mb-4 block">Naše usluge</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Šta nudimo</h2>
+          <p class="text-muted text-lg max-w-2xl mx-auto">
+            Sveobuhvatna rešenja za upravljanje vašim investicionim projektima od ideje do realizacije
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-eye-line text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary mb-4">Stručni nadzor</h3>
+            <p class="text-muted leading-relaxed mb-6">
+              Kontinuirana kontrola kvaliteta izvođenja radova i usklađenost sa projektnom dokumentacijom i propisima.
+            </p>
+            <a href="{{ url_for('home') }}#services" class="text-accent font-semibold hover:gap-2 flex items-center gap-1 transition-all">
+              Saznajte više
+              <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+          
+          <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-chat-3-line text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary mb-4">Konsalting</h3>
+            <p class="text-muted leading-relaxed mb-6">
+              Stručno savetovanje u svim fazama projekta, od planiranja do realizacije i pribavljanja upotrebne dozvole.
+            </p>
+            <a href="{{ url_for('home') }}#services" class="text-accent font-semibold hover:gap-2 flex items-center gap-1 transition-all">
+              Saznajte više
+              <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+          
+          <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-tools-line text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary mb-4">Inženjering</h3>
+            <p class="text-muted leading-relaxed mb-6">
+              Tehnička podrška i stručne usluge za sve aspekte građevinskih projekata, uključujući primenu savremenih tehnologija.
+            </p>
+            <a href="{{ url_for('home') }}#services" class="text-accent font-semibold hover:gap-2 flex items-center gap-1 transition-all">
+              Saznajte više
+              <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+          
+          <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+              <i class="ri-organization-chart text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primary mb-4">Upravljanje projektima</h3>
+            <p class="text-muted leading-relaxed mb-6">
+              Sveobuhvatno upravljanje investicijama sa preciznom koordinacijom učesnika i kontrolom svih aspekata gradnje.
+            </p>
+            <a href="{{ url_for('home') }}#services" class="text-accent font-semibold hover:gap-2 flex items-center gap-1 transition-all">
+              Saznajte više
+              <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-accent rounded-full filter blur-3xl"></div>
+      </div>
+      <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+          Spremni da započnemo saradnju?
+        </h2>
+        <p class="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          Kontaktirajte nas i razgovarajmo o tome kako možemo pomoći u realizaciji vašeg projekta.
+        </p>
+        <a href="{{ url_for('contact') }}">
+          <button class="btn-primary text-white px-10 py-4 rounded-lg font-semibold text-lg">
+            Kontaktirajte nas
+            <i class="ri-arrow-right-line ml-2"></i>
+          </button>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+	{% include 'footer.html' %}
+
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const closeMenu = document.getElementById('closeMenu');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+      });
+      
+      closeMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+      
+      // Close mobile menu when clicking on links
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+    </script>
+  </body>
+</html>

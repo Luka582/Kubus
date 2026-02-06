@@ -1,0 +1,43 @@
+<header id="header" class="fixed w-full z-50 transition-all duration-500 bg-white/95 backdrop-blur-md shadow-sm">
+  <nav class="container mx-auto px-6 lg:px-12 py-4">
+    <div class="flex justify-between items-center">
+      <a href="{{ url_for('home') }}" class="flex items-center">
+        <img src="{{ url_for('static', filename='media/full_logo.png') }}" alt="KUBUS Logo" class="h-20" />
+      </a>
+      
+      <!-- Desktop Navigation - LARGER TEXT -->
+      <div class="hidden md:flex items-center space-x-10">
+        <a href="{{ url_for('home') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">Početna</a>
+        <a href="{{ url_for('about') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">O nama</a>
+        <a href="{{ url_for('home') }}#services" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">Usluge</a>
+        <a href="{{ url_for('projects') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">Projekti</a>
+        <a href="{{ url_for('contact') }}">
+          <button class="btn-primary text-white px-7 py-3 rounded-lg font-semibold text-lg">
+            Kontaktirajte nas
+          </button>
+        </a>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden text-primary p-2">
+        <i class="ri-menu-3-line text-3xl"></i> <!-- Larger icon -->
+      </button>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu with LARGER TEXT -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-primary z-50 md:hidden">
+    <button id="closeMenu" class="absolute top-6 right-6 text-white">
+      <i class="ri-close-line text-3xl"></i> <!-- Larger close icon -->
+    </button>
+    <div class="flex flex-col space-y-6 mt-16 bg-primary p-6">
+      <a href="{{ url_for('home') }}" class="text-white text-xl font-medium hover:text-accent transition-colors py-3">Početna</a>
+      <a href="{{ url_for('about') }}" class="text-white text-xl font-medium hover:text-accent transition-colors py-3">O nama</a>
+      <a href="{{ url_for('home') }}#services" class="text-white text-xl font-medium hover:text-accent transition-colors py-3">Usluge</a>
+      <a href="{{ url_for('projects') }}" class="text-white text-xl font-medium hover:text-accent transition-colors py-3">Projekti</a>
+      <a href="{{ url_for('contact') }}" class="btn-primary text-white px-6 py-4 rounded-lg font-semibold text-lg text-center mt-6">
+        Kontaktirajte nas
+      </a>
+    </div>
+  </div>
+</header>

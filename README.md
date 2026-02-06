@@ -1,1 +1,1 @@
-A website for KUBUS doo, still not finished.
+V2 of the website, still in the making.

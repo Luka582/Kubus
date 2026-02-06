@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KUBUS - Stručni nadzor i upravljanje projektima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F172A",
+              accent: "#F59E0B",
+              accentDark: "#D97706",
+              light: "#F8FAFC",
+              muted: "#64748B",
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Playfair Display', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      .hero-gradient {
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+      }
+      
+      .text-gradient {
+        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+      
+      .service-card {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 0;
+        background: linear-gradient(180deg, #F59E0B, #D97706);
+        transition: height 0.4s ease;
+      }
+      
+      .service-card:hover::before {
+        height: 100%;
+      }
+      
+      .service-number {
+        font-size: 4rem;
+        font-weight: 800;
+        color: rgba(245, 158, 11, 0.1);
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        line-height: 1;
+      }
+      
+      .project-overlay {
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 50%, transparent 100%);
+      }
+      
+      .stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .nav-link {
+        position: relative;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #F59E0B;
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      
+      .animate-fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp 0.8s ease forwards;
+      }
+      
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+      .delay-400 { animation-delay: 0.4s; }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+      }
+      
+      .section-title {
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #F59E0B;
+      }
+      
+      /* Mobile menu styles */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+    </style>
+  </head>
+  <body class="bg-light font-sans antialiased">
+    <!-- Header -->
+	{% include 'header.html' %}
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center pt-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-accent rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
+      </div>
+      
+      <div class="container mx-auto px-6 lg:px-12 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="animate-fade-up">
+            <span class="section-title mb-4 block">Od 2007. godine</span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+              Gradimo <span class="text-gradient">poverenje</span> na svakom projektu
+            </h1>
+            <p class="text-lg text-gray-300 mb-8 max-w-xl leading-relaxed">
+              Kubus d.o.o. je kompanija specijalizovana za stručni nadzor, konsalting, inženjering i upravljanje projektima u građevinarstvu i arhitekturi.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="{{ url_for('contact') }}">
+                <button class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg w-full sm:w-auto">
+                  Započnite projekat
+                  <i class="ri-arrow-right-line ml-2"></i>
+                </button>
+              </a>
+              <a href="{{ url_for('projects') }}">
+                <button class="border-2 border-white/30 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition-all w-full sm:w-auto">
+                  Pogledajte reference
+                </button>
+              </a>
+            </div>
+          </div>
+          
+          <div class="animate-fade-up delay-200 hidden lg:block">
+            <div class="relative">
+              <img src="{{ url_for('static', filename='media/index_hero.png') }}" alt="Construction Project" class="rounded-2xl shadow-2xl w-full object-cover h-[500px]" />
+              <div class="absolute -bottom-8 -left-8 stat-card rounded-xl p-6">
+                <div class="text-4xl font-bold text-accent mb-1">20+</div>
+                <div class="text-white text-sm">Godina iskustva</div>
+              </div>
+              <div class="absolute -top-8 -right-8 stat-card rounded-xl p-6">
+                <div class="text-4xl font-bold text-accent mb-1">150+</div>
+                <div class="text-white text-sm">Završenih projekata</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <a href="#about" class="text-white/50 hover:text-white transition-colors">
+          <i class="ri-arrow-down-line text-3xl"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <span class="section-title mb-4 block">O nama</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 leading-tight">
+              Kompanija koja ne odustaje od proverenih standarda
+            </h2>
+            <p class="text-muted text-lg mb-6 leading-relaxed">
+              Kubus d.o.o. Novi Sad je kompanija specijalizovana za poslove iz oblasti građevinarstva i arhitekture, sa fokusom na pružanje stručnih i pouzdanih usluga tokom svih faza realizacije investicionih projekata.
+            </p>
+            <p class="text-muted text-lg mb-8 leading-relaxed">
+              Firma je osnovana 2007. godine u Novom Sadu, kao rezultat višegodišnjeg profesionalnog iskustva osnivača u oblasti projektovanja, izvođenja, stručnog nadzora, koordinacije i menadžmenta građevinskih investicija.
+            </p>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                  <i class="ri-shield-check-line text-accent text-xl"></i>
+                </div>
+                <span class="font-medium text-primary">Pouzdanost</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                  <i class="ri-award-line text-accent text-xl"></i>
+                </div>
+                <span class="font-medium text-primary">Kvalitet</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                  <i class="ri-time-line text-accent text-xl"></i>
+                </div>
+                <span class="font-medium text-primary">Preciznost</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                  <i class="ri-team-line text-accent text-xl"></i>
+                </div>
+                <span class="font-medium text-primary">Stručnost</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <img src="{{ url_for('static', filename='media/index_lilly.png') }}" alt="About Kubus" class="rounded-2xl shadow-xl w-full object-cover h-[500px]" />
+            <div class="absolute -bottom-6 -right-6 bg-accent text-white p-8 rounded-xl shadow-xl">
+              <div class="text-5xl font-bold mb-2">98%</div>
+              <div class="text-sm opacity-90">Zadovoljstvo klijenata</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-light">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+          <span class="section-title mb-4 block">Naše usluge</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+            Sveobuhvatna podrška vašim projektima
+          </h2>
+          <p class="text-muted text-lg max-w-2xl mx-auto">
+            Pružamo kompletne usluge od početne ideje investitora, preko realizacije, do pribavljanja upotrebne dozvole.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="service-card bg-white p-8 rounded-xl shadow-lg card-hover">
+            <span class="service-number">01</span>
+            <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 relative z-10">
+              <i class="ri-search-eye-line text-accent text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3 relative z-10">Stručni nadzor</h3>
+            <p class="text-muted relative z-10">
+              Profesionalna kontrola kvaliteta izvođenja radova i usklađenosti sa projektnom dokumentacijom.
+            </p>
+          </div>
+          
+          <div class="service-card bg-white p-8 rounded-xl shadow-lg card-hover">
+            <span class="service-number">02</span>
+            <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 relative z-10">
+              <i class="ri-lightbulb-line text-accent text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3 relative z-10">Konsalting</h3>
+            <p class="text-muted relative z-10">
+              Stručno savetovanje u svim fazama projekta, od planiranja do realizacije.
+            </p>
+          </div>
+          
+          <div class="service-card bg-white p-8 rounded-xl shadow-lg card-hover">
+            <span class="service-number">03</span>
+            <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 relative z-10">
+              <i class="ri-tools-line text-accent text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3 relative z-10">Inženjering</h3>
+            <p class="text-muted relative z-10">
+              Tehnička podrška i koordinacija svih inženjerskih aspekata projekta.
+            </p>
+          </div>
+          
+          <div class="service-card bg-white p-8 rounded-xl shadow-lg card-hover">
+            <span class="service-number">04</span>
+            <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 relative z-10">
+              <i class="ri-bar-chart-grouped-line text-accent text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-3 relative z-10">Upravljanje projektima</h3>
+            <p class="text-muted relative z-10">
+              Kompletno vođenje projekata sa kontrolom tehničkih, vremenskih i finansijskih aspekata.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 hero-gradient relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
+      </div>
+      <div class="container mx-auto px-6 lg:px-12 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">17+</div>
+            <div class="text-white/80 text-lg">Godina iskustva</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">150+</div>
+            <div class="text-white/80 text-lg">Završenih projekata</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">98%</div>
+            <div class="text-white/80 text-lg">Zadovoljnih klijenata</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">100+</div>
+            <div class="text-white/80 text-lg">Partnerskih firmi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="py-24 bg-white">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+          <div>
+            <span class="section-title mb-4 block">Reference</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary">Izdvajamo iz naše liste projekata</h2>
+          </div>
+          <a href="{{ url_for('projects') }}" class="mt-4 md:mt-0">
+            <button class="flex items-center gap-2 text-accent font-semibold hover:gap-4 transition-all">
+              Sve reference
+              <i class="ri-arrow-right-line"></i>
+            </button>
+          </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <a href="{{ url_for('project_details', index=1) }}" class="group">
+            <div class="relative overflow-hidden rounded-2xl h-[400px] card-hover">
+              <img src="{{ url_for('static', filename='media/index_lilly.png') }}" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                <span class="text-accent text-sm font-semibold mb-2">STAMBENI OBJEKTI</span>
+                <h3 class="text-white text-xl font-bold">Luksuzni stambeni kompleks</h3>
+              </div>
+            </div>
+          </a>
+          
+          <a href="{{ url_for('project_details', index=3) }}" class="group">
+            <div class="relative overflow-hidden rounded-2xl h-[400px] card-hover">
+              <img src="{{ url_for('static', filename='media/index_parknovi.png') }}" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                <span class="text-accent text-sm font-semibold mb-2">POSLOVNI OBJEKTI</span>
+                <h3 class="text-white text-xl font-bold">Poslovni centar</h3>
+              </div>
+            </div>
+          </a>
+          
+          <a href="{{ url_for('project_details', index=5) }}" class="group">
+            <div class="relative overflow-hidden rounded-2xl h-[400px] card-hover">
+              <img src="{{ url_for('static', filename='media/index_iq.png') }}" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                <span class="text-accent text-sm font-semibold mb-2">INDUSTRIJSKI OBJEKTI</span>
+                <h3 class="text-white text-xl font-bold">Industrijski inovacioni centar</h3>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <img src="{{ url_for('static', filename='media/index_hero.png') }}" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+          Spremni za vaš sledeći projekat?
+        </h2>
+        <p class="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          Kontaktirajte naš tim stručnjaka za personalizovane konsultacije i započnite realizaciju vašeg projekta već danas.
+        </p>
+        <a href="{{ url_for('contact') }}">
+          <button class="btn-primary text-white px-10 py-4 rounded-lg font-semibold text-lg">
+            Kontaktirajte nas
+            <i class="ri-arrow-right-line ml-2"></i>
+          </button>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+	{% include 'footer.html' %}
+
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const closeMenu = document.getElementById('closeMenu');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+      });
+      
+      closeMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+      
+      // Close mobile menu when clicking on links
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+      
+      // Header scroll effect
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          header.classList.add('shadow-lg');
+        } else {
+          header.classList.remove('shadow-lg');
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -16,8 +16,8 @@ Potvrđujemo da je uput uspešno popunjen. Hvala Vam na saradnji!
 
 Ukoliko imate dodatnih pitanja, slobodno nas kontaktirajte:
   Email: info@kubus.rs  
-  Telefon: +381 11 123 4567  
-  Lokacija: Bulevar Oslobođenja 123, Beograd
+  Telefon: +381 65 226 7326  
+  Lokacija: Zmaj Ognjena Vuka 14, Novi Sad
 
 Srdačan pozdrav,
 Kubus tim
@@ -37,6 +37,10 @@ for project in PROJECTS:
 @app.route("/")
 def home():
     return render_template("index.html")
+    
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
 @app.route("/contact", methods= ["GET", "POST"])
 def contact():
@@ -82,4 +86,4 @@ def project_details(index):
 
 
 if __name__ == "__main__":
-    app.run(debug = True)
+    app.run(debug=True)

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reference - KUBUS Stručni nadzor i upravljanje projektima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F172A",
+              accent: "#F59E0B",
+              accentDark: "#D97706",
+              light: "#F8FAFC",
+              muted: "#64748B",
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Playfair Display', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      .hero-gradient {
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+      }
+      
+      .text-gradient {
+        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .project-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+      
+      .project-overlay {
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.5) 50%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+      
+      .project-card:hover .project-image {
+        transform: scale(1.1);
+      }
+      
+      .project-image {
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .nav-link {
+        position: relative;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #F59E0B;
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+      }
+      
+      /* Mobile menu styles */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+      
+      /* Lazy loading animation */
+      img[loading="lazy"] { 
+        opacity: 0; 
+        transition: opacity 0.8s ease-out;  
+      }
+      img[loading="lazy"].loaded { 
+        opacity: 1; 
+      }
+      
+      /* Filter button styles */
+      .filter-btn {
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      
+      .filter-btn.active {
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        color: white;
+      }
+      
+      .filter-btn:not(.active) {
+        background: white;
+        color: #0F172A;
+        border: 2px solid #E2E8F0;
+      }
+      
+      .filter-btn:not(.active):hover {
+        border-color: #F59E0B;
+        color: #F59E0B;
+      }
+      
+      /* Project card filter animation */
+      .project-item {
+        animation: fadeIn 0.5s ease-out;
+      }
+      
+      .project-item.hidden {
+        display: none;
+      }
+      
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-light font-sans antialiased">
+    <!-- Header -->
+	{% include 'header.html' %}
+
+    <!-- Page Header -->
+    <section class="hero-gradient pt-32 pb-20">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center">
+          <span class="text-accent text-sm font-semibold tracking-widest uppercase mb-4 block">Reference</span>
+          <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Naši projekti</h1>
+          <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+            Pogledajte neke od projekata na kojima smo radili. Svaki projekat predstavlja našu posvećenost kvalitetu i profesionalnosti.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-8 bg-white border-b border-gray-200">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="filter-btn active px-8 py-3 rounded-lg font-semibold" data-filter="all">
+            <i class="ri-grid-line mr-2"></i>
+            Svi projekti
+          </button>
+          <button class="filter-btn px-8 py-3 rounded-lg font-semibold" data-filter="completed">
+            <i class="ri-checkbox-circle-line mr-2"></i>
+            Završeni projekti
+          </button>
+          <button class="filter-btn px-8 py-3 rounded-lg font-semibold" data-filter="in-progress">
+            <i class="ri-tools-line mr-2"></i>
+            U izradi
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <main class="py-20">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {% for project in projects %}
+          <a href="{{ url_for('project_details', index=project.id) }}" 
+             class="group project-item" 
+             data-status="{% if project.data['end date'] != '-' %}completed{% else %}in-progress{% endif %}">
+            <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="relative h-[300px] overflow-hidden">
+                <img
+                  src="{{ url_for('static', filename=project.images[0]) }}"
+                  loading="lazy"
+                  onload="this.classList.add('loaded')"
+                  alt="{{ project.data['title'] }}"
+                  class="project-image w-full h-full object-cover"
+                />
+                <!-- Status Badge -->
+                {% if project.data['end date'] == '-' %}
+                <div class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-xs font-semibold">
+                  U izradi
+                </div>
+                {% endif %}
+                <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                  <p class="text-white/90 text-sm line-clamp-3">
+                    {{ project.data["description summary"] }}
+                  </p>
+                </div>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="text-accent text-xs font-semibold uppercase tracking-wider">{{ project.data["project type"] }}</span>
+                </div>
+                <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
+                  {{ project.data["title"] }}
+                </h3>
+                <div class="flex items-center gap-4 text-muted text-sm">
+                  <span class="flex items-center gap-1">
+                    <i class="ri-map-pin-line"></i>
+                    {{ project.data["location"] }}
+                  </span>
+                  {% if project.data["end date"] != "-" %}
+                  <span class="flex items-center gap-1">
+                    <i class="ri-calendar-line"></i>
+                    {{ project.data["end date"] }}
+                  </span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+        
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-16">
+          <i class="ri-folder-open-line text-6xl text-gray-300 mb-4"></i>
+          <p class="text-gray-500 text-lg">Nema projekata u ovoj kategoriji</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-accent rounded-full filter blur-3xl"></div>
+      </div>
+      <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+          Imate projekat na umu?
+        </h2>
+        <p class="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          Kontaktirajte nas i razgovarajmo o tome kako možemo pomoći u realizaciji vašeg projekta.
+        </p>
+        <a href="{{ url_for('contact') }}">
+          <button class="btn-primary text-white px-10 py-4 rounded-lg font-semibold text-lg">
+            Kontaktirajte nas
+            <i class="ri-arrow-right-line ml-2"></i>
+          </button>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    {% include 'footer.html' %}
+
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const closeMenu = document.getElementById('closeMenu');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+      });
+      
+      closeMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+      
+      // Close mobile menu when clicking on links
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+      
+      // Filter functionality
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectItems = document.querySelectorAll('.project-item');
+      const noResults = document.getElementById('noResults');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filter = button.getAttribute('data-filter');
+          
+          // Update active button
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          
+          // Filter projects
+          let visibleCount = 0;
+          projectItems.forEach(item => {
+            const status = item.getAttribute('data-status');
+            
+            if (filter === 'all' || status === filter) {
+              item.classList.remove('hidden');
+              visibleCount++;
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+          
+          // Show/hide no results message
+          if (visibleCount === 0) {
+            noResults.classList.remove('hidden');
+          } else {
+            noResults.classList.add('hidden');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
