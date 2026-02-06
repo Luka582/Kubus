@@ -14,11 +14,11 @@
         theme: {
           extend: {
             colors: {
-              primary: "#0F172A",
-              accent: "#F59E0B",
-              accentDark: "#D97706",
-              light: "#F8FAFC",
-              muted: "#64748B",
+              primary: "#020201",
+              accent: "#C61923",
+              accentDark: "#C61923",
+              light: "#FCD3D2",
+              muted: "#020201",
             },
             fontFamily: {
               sans: ['Inter', 'sans-serif'],
@@ -36,11 +36,11 @@
       }
       
       .hero-gradient {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+        background: linear-gradient(135deg, #020201 0%, #020201 50%, #020201 100%);
       }
       
       .text-gradient {
-        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        background: linear-gradient(135deg, #C61923, #C61923);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -56,7 +56,7 @@
       }
       
       .project-overlay {
-        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.5) 50%, transparent 100%);
+        background: linear-gradient(to top, rgba(2, 2, 1, 0.95) 0%, rgba(2, 2, 1, 0.5) 50%, transparent 100%);
         opacity: 0;
         transition: opacity 0.4s ease;
       }
@@ -85,7 +85,7 @@
         bottom: -4px;
         left: 50%;
         transform: translateX(-50%);
-        background: #F59E0B;
+        background: #C61923;
         transition: width 0.3s ease;
       }
       
@@ -94,13 +94,13 @@
       }
       
       .btn-primary {
-        background: linear-gradient(135deg, #F59E0B, #D97706);
+        background: linear-gradient(135deg, #C61923, #C61923);
         transition: all 0.3s ease;
       }
       
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        box-shadow: 0 10px 30px rgba(198, 25, 35, 0.4);
       }
       
       /* Mobile menu styles */
@@ -129,19 +129,19 @@
       }
       
       .filter-btn.active {
-        background: linear-gradient(135deg, #F59E0B, #D97706);
+        background: linear-gradient(135deg, #C61923, #C61923);
         color: white;
       }
       
       .filter-btn:not(.active) {
         background: white;
-        color: #0F172A;
+        color: #020201;
         border: 2px solid #E2E8F0;
       }
       
       .filter-btn:not(.active):hover {
-        border-color: #F59E0B;
-        color: #F59E0B;
+        border-color: #C61923;
+        color: #C61923;
       }
       
       /* Project card filter animation */
@@ -175,7 +175,7 @@
         <div class="text-center">
           <span class="text-accent text-sm font-semibold tracking-widest uppercase mb-4 block">Reference</span>
           <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Naši projekti</h1>
-          <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+          <p class="text-white/90 text-lg max-w-2xl mx-auto">
             Pogledajte neke od projekata na kojima smo radili. Svaki projekat predstavlja našu posvećenost kvalitetu i profesionalnosti.
           </p>
         </div>
@@ -183,7 +183,7 @@
     </section>
 
     <!-- Filter Section -->
-    <section class="py-8 bg-white border-b border-gray-200">
+    <section class="py-8 bg-white border-b border-white/20">
       <div class="container mx-auto px-6 lg:px-12">
         <div class="flex flex-wrap justify-center gap-4">
           <button class="filter-btn active px-8 py-3 rounded-lg font-semibold" data-filter="all">
@@ -258,8 +258,8 @@
         
         <!-- No Results Message -->
         <div id="noResults" class="hidden text-center py-16">
-          <i class="ri-folder-open-line text-6xl text-gray-300 mb-4"></i>
-          <p class="text-gray-500 text-lg">Nema projekata u ovoj kategoriji</p>
+          <i class="ri-folder-open-line text-6xl text-white/90 mb-4"></i>
+          <p class="text-white/60 text-lg">Nema projekata u ovoj kategoriji</p>
         </div>
       </div>
     </main>

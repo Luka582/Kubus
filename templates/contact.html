@@ -14,11 +14,11 @@
         theme: {
           extend: {
             colors: {
-              primary: "#0F172A",
-              accent: "#F59E0B",
-              accentDark: "#D97706",
-              light: "#F8FAFC",
-              muted: "#64748B",
+              primary: "#020201",
+              accent: "#C61923",
+              accentDark: "#C61923",
+              light: "#FCD3D2",
+              muted: "#020201",
             },
             fontFamily: {
               sans: ['Inter', 'sans-serif'],
@@ -36,11 +36,11 @@
       }
       
       .hero-gradient {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+        background: linear-gradient(135deg, #020201 0%, #020201 50%, #020201 100%);
       }
       
       .text-gradient {
-        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        background: linear-gradient(135deg, #C61923, #C61923);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -67,7 +67,7 @@
         bottom: -4px;
         left: 50%;
         transform: translateX(-50%);
-        background: #F59E0B;
+        background: #C61923;
         transition: width 0.3s ease;
       }
       
@@ -76,13 +76,13 @@
       }
       
       .btn-primary {
-        background: linear-gradient(135deg, #F59E0B, #D97706);
+        background: linear-gradient(135deg, #C61923, #C61923);
         transition: all 0.3s ease;
       }
       
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        box-shadow: 0 10px 30px rgba(198, 25, 35, 0.4);
       }
       
       .form-input {
@@ -90,8 +90,8 @@
       }
       
       .form-input:focus {
-        border-color: #F59E0B;
-        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        border-color: #C61923;
+        box-shadow: 0 0 0 3px rgba(198, 25, 35, 0.1);
         outline: none;
       }
       
@@ -105,7 +105,7 @@
       }
       
       .contact-card:hover .icon-wrapper {
-        background: linear-gradient(135deg, #F59E0B, #D97706);
+        background: linear-gradient(135deg, #C61923, #C61923);
       }
       
       .contact-card:hover .icon-wrapper i {
@@ -133,7 +133,7 @@
         <div class="text-center">
           <span class="text-accent text-sm font-semibold tracking-widest uppercase mb-4 block">Kontakt</span>
           <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Kontaktirajte nas</h1>
-          <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+          <p class="text-white/90 text-lg max-w-2xl mx-auto">
             Tu smo da vam pomognemo da ostvarite svoju projektnu viziju. Obratite se našem timu stručnjaka za personalizovane konsultacije i podršku.
           </p>
         </div>
@@ -173,7 +173,7 @@
                   <i class="ri-mail-line text-accent text-2xl transition-all"></i>
                 </div>
                 <h3 class="text-lg font-bold text-primary mb-2">Pošaljite email</h3>
-                <p class="text-muted">office@kubus.rs</p>
+                <p class="text-muted"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="244b42424d4741644f514651570a5657">[email&#160;protected]</a></p>
               </div>
               
               <div class="contact-card bg-white p-6 rounded-xl shadow-lg">
@@ -227,7 +227,7 @@
                     name="name_input"
                     type="text"
                     id="name"
-                    class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-primary"
+                    class="form-input w-full px-4 py-3 border-2 border-white/20 rounded-xl text-primary"
                     placeholder="Vaše ime i prezime"
                     required
                   />
@@ -238,7 +238,7 @@
                     name="email_input"
                     type="email"
                     id="email"
-                    class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-primary"
+                    class="form-input w-full px-4 py-3 border-2 border-white/20 rounded-xl text-primary"
                     placeholder="vas@email.com"
                     required
                   />
@@ -251,7 +251,7 @@
                   name="phone_input"
                   type="tel"
                   id="phone"
-                  class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-primary"
+                  class="form-input w-full px-4 py-3 border-2 border-white/20 rounded-xl text-primary"
                   placeholder="+381 XX XXX XXXX"
                 />
               </div>
@@ -261,7 +261,7 @@
                 <select
                   name="subject_input"
                   id="subject"
-                  class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-primary"
+                  class="form-input w-full px-4 py-3 border-2 border-white/20 rounded-xl text-primary"
                   required
                 >
                   <option value="">Molimo odaberite</option>
@@ -279,7 +279,7 @@
                   name="message_input"
                   id="message"
                   rows="5"
-                  class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-primary resize-none"
+                  class="form-input w-full px-4 py-3 border-2 border-white/20 rounded-xl text-primary resize-none"
                   placeholder="Opišite vaš projekat ili upit..."
                   required
                 ></textarea>
@@ -295,13 +295,13 @@
               
               {% with message_sent = get_flashed_messages()[0] %}
               {% if message_sent == "Error" %}
-              <div class="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-xl">
+              <div class="flex items-center gap-3 p-4 bg-accent/10 border border-red-200 rounded-xl">
                 <i class="ri-error-warning-line text-red-500 text-xl"></i>
                 <p class="text-red-600 font-medium">Ups! Nešto je pošlo naopako, pokušajte ponovo.</p>
               </div>
               {% endif %}
               {% if message_sent == "Success" %}
-              <div class="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-xl">
+              <div class="flex items-center gap-3 p-4 bg-accent/10 border border-green-200 rounded-xl">
                 <i class="ri-checkbox-circle-line text-green-500 text-xl"></i>
                 <p class="text-green-600 font-medium">Poruka uspešno poslata! Javićemo vam se uskoro.</p>
               </div>
@@ -316,7 +316,7 @@
     <!-- Footer -->
     {% include 'footer.html' %}
 
-    <script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
       // Mobile menu toggle
       const menuBtn = document.getElementById('menuBtn');
       const closeMenu = document.getElementById('closeMenu');
@@ -344,12 +344,4 @@
       
       // Restore scroll position after page reload
       window.addEventListener("load", function () {
-        const scrollPosition = localStorage.getItem("scrollPosition");
-        if (scrollPosition) {
-          window.scrollTo(0, parseInt(scrollPosition));
-          localStorage.removeItem("scrollPosition");
-        }
-      });
-    </script>
-  </body>
-</html>
+        const scrollPosition = local

@@ -14,11 +14,11 @@
         theme: {
           extend: {
             colors: {
-              primary: "#0F172A",
-              accent: "#F59E0B",
-              accentDark: "#D97706",
-              light: "#F8FAFC",
-              muted: "#64748B",
+              primary: "#020201",
+              accent: "#C61923",
+              accentDark: "#C61923",
+              light: "#FCD3D2",
+              muted: "#020201",
             },
             fontFamily: {
               sans: ['Inter', 'sans-serif'],
@@ -36,11 +36,11 @@
       }
       
       .hero-gradient {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+        background: linear-gradient(135deg, #020201 0%, #020201 50%, #020201 100%);
       }
       
       .text-gradient {
-        background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        background: linear-gradient(135deg, #C61923, #C61923);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -67,7 +67,7 @@
         bottom: -4px;
         left: 50%;
         transform: translateX(-50%);
-        background: #F59E0B;
+        background: #C61923;
         transition: width 0.3s ease;
       }
       
@@ -76,13 +76,13 @@
       }
       
       .btn-primary {
-        background: linear-gradient(135deg, #F59E0B, #D97706);
+        background: linear-gradient(135deg, #C61923, #C61923);
         transition: all 0.3s ease;
       }
       
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        box-shadow: 0 10px 30px rgba(198, 25, 35, 0.4);
       }
       
       .section-title {
@@ -90,7 +90,7 @@
         text-transform: uppercase;
         font-size: 0.875rem;
         font-weight: 600;
-        color: #F59E0B;
+        color: #C61923;
       }
       
       /* Mobile menu styles */
@@ -116,9 +116,9 @@
         top: 0.5rem;
         width: 1rem;
         height: 1rem;
-        background: #F59E0B;
+        background: #C61923;
         border-radius: 50%;
-        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+        box-shadow: 0 0 0 4px rgba(198, 25, 35, 0.2);
       }
       
       .timeline-item::after {
@@ -128,7 +128,7 @@
         top: 1.5rem;
         width: 2px;
         height: calc(100% + 1rem);
-        background: linear-gradient(180deg, #F59E0B, transparent);
+        background: linear-gradient(180deg, #C61923, transparent);
       }
       
       .timeline-item:last-child::after {
@@ -148,7 +148,7 @@
         left: 0;
         width: 100%;
         height: 4px;
-        background: linear-gradient(90deg, #F59E0B, #D97706);
+        background: linear-gradient(90deg, #C61923, #C61923);
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 0.4s ease;
@@ -169,8 +169,8 @@
         <div class="text-center">
           <span class="text-accent text-sm font-semibold tracking-widest uppercase mb-4 block">O nama</span>
           <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Naša priča</h1>
-          <p class="text-gray-300 text-lg max-w-2xl mx-auto">
-            Već 17 godina pružamo profesionalne usluge u oblasti građevinarstva i arhitekture, sa fokusom na kvalitet i pouzdanost.
+          <p class="text-white/90 text-lg max-w-2xl mx-auto">
+            Već 20 godina pružamo profesionalne usluge u oblasti građevinarstva i arhitekture, sa fokusom na kvalitet i pouzdanost.
           </p>
         </div>
       </div>
@@ -203,7 +203,7 @@
               <img src="{{ url_for('static', filename='media/about_hero.jpg') }}" alt="KUBUS Tim" class="w-full h-full object-cover" />
             </div>
             <div class="absolute -bottom-8 -left-8 bg-accent text-white p-8 rounded-2xl shadow-xl">
-              <div class="text-5xl font-bold mb-2">17+</div>
+              <div class="text-5xl font-bold mb-2">20+</div>
               <div class="text-sm">Godina iskustva</div>
             </div>
           </div>
@@ -327,7 +327,7 @@
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div class="text-center">
-            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">17+</div>
+            <div class="text-5xl md:text-6xl font-bold text-accent mb-2">20+</div>
             <div class="text-white/80 text-lg">Godina iskustva</div>
           </div>
           <div class="text-center">

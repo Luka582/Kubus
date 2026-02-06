@@ -2,17 +2,17 @@
   <nav class="container mx-auto px-6 lg:px-12 py-4">
     <div class="flex justify-between items-center">
       <a href="{{ url_for('home') }}" class="flex items-center">
-        <img src="{{ url_for('static', filename='media/full_logo.png') }}" alt="KUBUS Logo" class="h-20" />
+        <img src="{{ url_for('static', filename='media/full_logo.png') }}" alt="KUBUS Logo" class="h-16 sm:h-18 md:h-20" />
       </a>
       
       <!-- Desktop Navigation - LARGER TEXT -->
       <div class="hidden md:flex items-center space-x-10">
-        <a href="{{ url_for('home') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">Početna</a>
-        <a href="{{ url_for('about') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">O nama</a>
-        <a href="{{ url_for('home') }}#services" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">Usluge</a>
-        <a href="{{ url_for('projects') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-lg">Projekti</a>
+        <a href="{{ url_for('home') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-3xl">Početna</a>
+        <a href="{{ url_for('about') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-3xl">O nama</a>
+        <a href="{{ url_for('home') }}#services" class="nav-link text-primary font-medium hover:text-accent transition-colors text-3xl">Usluge</a>
+        <a href="{{ url_for('projects') }}" class="nav-link text-primary font-medium hover:text-accent transition-colors text-3xl">Projekti</a>
         <a href="{{ url_for('contact') }}">
-          <button class="btn-primary text-white px-7 py-3 rounded-lg font-semibold text-lg">
+          <button class="btn-primary text-white px-7 py-3 rounded-lg font-semibold text-2xl">
             Kontaktirajte nas
           </button>
         </a>
